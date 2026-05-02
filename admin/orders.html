@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders — Kain Tayo Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-logo">KT</div>
+        <div class="brand-text">
+            <span class="brand-name">KAIN TAYO</span>
+            <span class="brand-sub">Admin Panel</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa fa-gauge"></i><span>Dashboard</span></a>
+        <a href="orders.html" class="nav-item active"><i class="fa fa-bag-shopping"></i><span>Orders</span><span class="nav-badge" id="pendingBadge">0</span></a>
+        <a href="menu.html" class="nav-item"><i class="fa fa-utensils"></i><span>Menu Management</span></a>
+        <a href="sales.html" class="nav-item"><i class="fa fa-chart-line"></i><span>Sales & Records</span></a>
+        <a href="users.html" class="nav-item"><i class="fa fa-users"></i><span>User Management</span></a>
+        <a href="settings.html" class="nav-item"><i class="fa fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details">
+                <span class="admin-name" id="adminName">Admin</span>
+                <span class="admin-role" id="adminRole">Administrator</span>
+            </div>
+        </div>
+        <a href="php/logout.php" class="logout-btn"><i class="fa fa-right-from-bracket"></i></a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content" id="mainContent">
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+            <div class="page-title">
+                <h1>Order Management</h1>
+                <p>Monitor and update all customer orders</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <button class="refresh-btn" onclick="loadOrders()"><i class="fa fa-rotate-right"></i> Refresh</button>
+        </div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterOrders('all', this)">All Orders</button>
+        <button class="filter-tab" onclick="filterOrders('placed', this)">Placed</button>
+        <button class="filter-tab" onclick="filterOrders('preparing', this)">Preparing</button>
+        <button class="filter-tab" onclick="filterOrders('cooking', this)">Cooking</button>
+        <button class="filter-tab" onclick="filterOrders('ready', this)">Ready</button>
+        <button class="filter-tab" onclick="filterOrders('delivered', this)">Delivered</button>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-bar-wrapper">
+        <div class="search-bar">
+            <i class="fa fa-search"></i>
+            <input type="text" id="orderSearch" placeholder="Search by order number or customer name..." oninput="searchOrders()">
+        </div>
+    </div>
+
+    <!-- ORDERS TABLE -->
+    <div class="dash-card">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTable">
+                    <tr><td colspan="9" class="empty-row">Loading orders...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal-overlay" id="orderModal" style="display:none;">
+    <div class="modal-box large">
+        <div class="modal-header">
+            <h3><i class="fa fa-receipt"></i> Order Details</h3>
+            <button class="modal-close" onclick="closeModal('orderModal')"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="orderModalBody">
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/admin.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

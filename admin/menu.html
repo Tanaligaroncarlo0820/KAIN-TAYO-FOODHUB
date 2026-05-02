@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management — Kain Tayo Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .menu-stats-row {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 2rem 0;
+            flex-wrap: wrap;
+        }
+        .menu-stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .menu-stat-pill span { font-size: 1.1rem; font-weight: 800; }
+        .all-pill   { background: #F3F4F6; color: #1F2937; }
+        .avail-pill { background: rgba(16,185,129,0.1); color: #059669; }
+        .sold-pill  { background: rgba(239,68,68,0.1); color: #DC2626; }
+
+        .menu-admin-card.is-soldout .menu-admin-img-wrap::after {
+            content: 'SOLD OUT';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            border-radius: 12px 12px 0 0;
+        }
+        .menu-admin-card.is-soldout { border: 2px solid #FCA5A5; }
+        .menu-admin-img-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+        .menu-admin-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #FDBA74 0%, #F97316 100%);
+            display: block;
+        }
+        .status-toggle-btn {
+            width: 100%;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+        .status-toggle-btn.mark-soldout {
+            background: rgba(239,68,68,0.1);
+            color: #DC2626;
+            border: 1px solid #FCA5A5;
+        }
+        .status-toggle-btn.mark-soldout:hover { background: #EF4444; color: #fff; }
+        .status-toggle-btn.mark-available {
+            background: rgba(16,185,129,0.1);
+            color: #059669;
+            border: 1px solid #6EE7B7;
+        }
+        .status-toggle-btn.mark-available:hover { background: #10B981; color: #fff; }
+        .card-status-badge {
+            position: absolute;
+            top: 10px; right: 10px;
+            z-index: 3;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .card-status-badge.available { background: #10B981; color: #fff; }
+        .card-status-badge.soldout   { background: #EF4444; color: #fff; }
+        .filter-tab-soldout { border-color: #FCA5A5 !important; color: #DC2626 !important; }
+        .filter-tab-soldout.active { background: #EF4444 !important; color: #fff !important; border-color: #EF4444 !important; }
+
+        /* FILE INPUT STYLING */
+        .file-input-wrapper {
+            position: relative;
+        }
+        .file-input-wrapper input[type="file"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px dashed #E5E7EB;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: #6B7280;
+            background: #FAFAFA;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .file-input-wrapper input[type="file"]:hover {
+            border-color: #F97316;
+        }
+        .file-input-wrapper input[type="file"]:focus {
+            outline: none;
+            border-color: #F97316;
+            box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+        }
+        #imagePreview img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #E5E7EB;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-logo">KT</div>
+        <div class="brand-text">
+            <span class="brand-name">KAIN TAYO</span>
+            <span class="brand-sub">Admin Panel</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa fa-gauge"></i><span>Dashboard</span></a>
+        <a href="orders.html"    class="nav-item"><i class="fa fa-bag-shopping"></i><span>Orders</span><span class="nav-badge" id="pendingBadge">0</span></a>
+        <a href="menu.html"      class="nav-item active"><i class="fa fa-utensils"></i><span>Menu Management</span></a>
+        <a href="sales.html"     class="nav-item"><i class="fa fa-chart-line"></i><span>Sales & Records</span></a>
+        <a href="users.html"     class="nav-item"><i class="fa fa-users"></i><span>User Management</span></a>
+        <a href="settings.html"  class="nav-item"><i class="fa fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details">
+                <span class="admin-name" id="adminName">Admin</span>
+                <span class="admin-role" id="adminRole">Administrator</span>
+            </div>
+        </div>
+        <a href="php/logout.php" class="logout-btn"><i class="fa fa-right-from-bracket"></i></a>
+    </div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+            <div class="page-title">
+                <h1>Menu Management</h1>
+                <p>Add, edit, remove, and manage food item availability</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <button class="refresh-btn" onclick="loadMenu()"><i class="fa fa-rotate-right"></i> Refresh</button>
+            <button class="btn-primary" onclick="openAddModal()"><i class="fa fa-plus"></i> Add New Item</button>
+        </div>
+    </div>
+
+    <!-- STATS PILLS -->
+    <div class="menu-stats-row">
+        <div class="menu-stat-pill all-pill">
+            <span id="statAll">0</span> Total Items
+        </div>
+        <div class="menu-stat-pill avail-pill">
+            <i class="fa fa-circle-check"></i>
+            <span id="statAvailable">0</span> Available
+        </div>
+        <div class="menu-stat-pill sold-pill">
+            <i class="fa fa-ban"></i>
+            <span id="statSoldOut">0</span> Sold Out
+        </div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterMenu('all', this)">All Items</button>
+        <button class="filter-tab" onclick="filterMenu('meals', this)">Meals</button>
+        <button class="filter-tab" onclick="filterMenu('extras', this)">Extras</button>
+        <button class="filter-tab filter-tab-soldout" onclick="filterMenu('soldout', this)">
+            <i class="fa fa-ban"></i> Sold Out
+        </button>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-bar-wrapper">
+        <div class="search-bar">
+            <i class="fa fa-search"></i>
+            <input type="text" id="menuSearch" placeholder="Search menu items..." oninput="searchMenu()">
+        </div>
+    </div>
+
+    <!-- MENU GRID -->
+    <div class="menu-admin-grid" id="menuAdminGrid">
+        <div class="loading-text">Loading menu items...</div>
+    </div>
+</div>
+
+<!-- ============================================
+     ADD / EDIT MODAL
+     ============================================ -->
+<div class="modal-overlay" id="menuModal" style="display:none;">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="menuModalTitle"><i class="fa fa-utensils"></i> Add Menu Item</h3>
+            <button class="modal-close" onclick="closeModal('menuModal')"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <!-- NO <form> tag here to avoid accidental submission -->
+            <div id="menuForm">
+                <input type="hidden" id="menuItemId">
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Food Name *</label>
+                        <input type="text" id="menuName" placeholder="e.g. Chicksilog">
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="menuCategory">
+                            <option value="">Select category</option>
+                            <option value="meals">Meals</option>
+                            <option value="extras">Extras</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="menuDescription" placeholder="Short description of the food item" rows="3"></textarea>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Price (₱) *</label>
+                        <input type="number" id="menuPrice" placeholder="0.00" min="1" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Visibility</label>
+                        <select id="menuAvailable">
+                            <option value="1">Visible to customers</option>
+                            <option value="0">Hidden</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- STATUS -->
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="menuStatus">
+                        <option value="available">✅ Available</option>
+                        <option value="soldout">🚫 Sold Out</option>
+                    </select>
+                </div>
+
+                <!-- IMAGE FILE PICKER -->
+                <div class="form-group">
+                    <label>Item Image</label>
+                    <div class="file-input-wrapper">
+                        <input type="file"
+                               id="menuImageFile"
+                               accept="image/*,.jfif"
+                               onchange="previewImage(this)">
+                    </div>
+                    <!-- Hidden field stores the final path -->
+                    <input type="hidden" id="menuImage">
+
+                    <!-- PREVIEW -->
+                    <div id="imagePreview" style="margin-top:0.75rem;display:none;">
+                        <img id="previewImg" src="" alt="Preview">
+                        <p id="previewFilename"
+                           style="font-size:0.78rem;color:#6B7280;margin-top:0.35rem;text-align:center;"></p>
+                    </div>
+                    <small style="color:#9CA3AF;font-size:0.75rem;display:block;margin-top:0.35rem;">
+                        Accepted formats: JPG, PNG, JFIF, WEBP — max 5MB
+                    </small>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('menuModal')">Cancel</button>
+                    <!-- USE id="saveMenuBtn" so JS can find it reliably -->
+                    <button type="button"
+                            class="btn-primary"
+                            id="saveMenuBtn"
+                            onclick="saveMenuItem()">
+                        <i class="fa fa-save"></i> Save Item
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay" id="deleteModal" style="display:none;">
+    <div class="modal-box small">
+        <div class="modal-header">
+            <h3><i class="fa fa-triangle-exclamation"></i> Confirm Delete</h3>
+            <button class="modal-close" onclick="closeModal('deleteModal')"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete <strong id="deleteItemName"></strong>?</p>
+            <p style="color:#6B7280;font-size:0.85rem;margin-top:0.5rem;">
+                This cannot be undone and will remove it from the customer menu.
+            </p>
+            <input type="hidden" id="deleteItemId">
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('deleteModal')">Cancel</button>
+                <button class="btn-danger" onclick="confirmDelete()"><i class="fa fa-trash"></i> Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/admin.js"></script>
+<script src="js/menu-admin.js"></script>
+</body>
+</html>

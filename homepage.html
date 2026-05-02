@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kain Tayo Food Hub - Order Delicious Meals Online</title>
+    <link rel="stylesheet" href="homestyle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- NAVBAR (menu page style) -->
+    <header class="header">
+        <div class="header-container">
+            <a href="" class="logo">
+                <img src="logo.JFIF" alt="Kain Tayo Logo" class="nav-logo-circle">
+            </a>
+            <nav class="nav-tabs">
+                <a href="#home" class="nav-tab active">HOME</a>
+                <a href="menu.html" class="nav-tab">MENU</a>
+                <a href="Contact.html" class="nav-tab">CONTACT</a>
+                <a href="track-order.html" class="nav-tab">TRACK ORDERS</a>
+            </nav>
+            <button class="cart-btn">
+              
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-grid">
+                <!-- LEFT SIDE -->
+                <div class="hero-left">
+                    <h1 class="hero-title">Craving Something Tasty?</h1>
+                    <p class="hero-subtitle">Order delicious meals online and have them delivered right to your door.</p>
+                    <button class="btn btn-primary" onclick="handleOrderClick()">Order Now</button>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="hero-right">
+                    <div class="hero-visual">
+                        <div class="orange-accent"></div>
+                        <div class="logo-circle">
+                            <div class="logo-content">
+                                <img src="home.png" alt="Food plate 1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="features">
+        <div class="features-container">
+            <div class="features-header">
+                <h2 class="features-title">How It Works</h2>
+                <p class="features-subtitle">Simple, fast, and delicious</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature Cards -->
+                <div class="feature-card">
+                    <div class="feature-icon">🍴</div>
+                    <h3 class="feature-title">Browse Menu</h3>
+                    <p class="feature-description">Explore our wide selection of delicious meals and cuisines.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3 class="feature-title">Place Order</h3>
+                    <p class="feature-description">Choose your favorites and checkout in just a few clicks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Fast Delivery</h3>
+                    <p class="feature-description">Get your meals delivered hot and fresh to your doorstep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Kain Tayo Food Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="homescript.js"></script>
+</body>
+</html>

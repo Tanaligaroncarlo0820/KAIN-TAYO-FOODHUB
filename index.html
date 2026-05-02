@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .error-box {
+            background-color: #FEE2E2;
+            border: 2px solid #EF4444;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+        .error-box p {
+            color: #991B1B;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin: 0.2rem 0;
+        }
+        .error-box p::before {
+            content: "✕ ";
+            font-weight: 700;
+        }
+        .success-box {
+            background-color: #ECFDF5;
+            border: 2px solid #10B981;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+        .success-box p {
+            color: #065F46;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        .success-box p::before {
+            content: "✓ ";
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="box login active">
+
+        <!-- LEFT SIDE (FORM) -->
+        <div class="left">
+            <h1>LOGIN</h1>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="success-box" id="successBox" style="display:none;">
+                <p>Account created! Please login.</p>
+            </div>
+
+            <!-- ERROR MESSAGES -->
+            <div class="error-box" id="errorBox" style="display:none;"></div>
+
+            <form method="POST" action="login.php" id="loginForm">
+                <div class="input-box">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" name="login_username" id="login_email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-box">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="login_password" id="login_password" placeholder="Password" required>
+                   
+                </div>
+
+                <button type="submit" name="login" class="btn">Login</button>
+            </form>
+
+            <p class="account-info">
+                Don't have an account?
+                <a href="register.html">Sign up</a>
+            </p>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right">
+            <h2>WELCOME BACK</h2>
+            <p class="right-info">
+                Login to continue ordering<br>
+                your favorite food anytime.
+            </p>
+            <img src="right.PNG" alt="Welcome Image" class="right-image">
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // RESTORE ERRORS AND OLD VALUES FROM SESSIONSTORAGE
+    // ============================================
+    window.addEventListener('DOMContentLoaded', () => {
+        const errors   = JSON.parse(sessionStorage.getItem('login_errors') || '[]');
+        const oldEmail = sessionStorage.getItem('login_old_email') || '';
+
+        if (oldEmail) {
+            document.getElementById('login_email').value = oldEmail;
+        }
+
+        if (errors.length > 0) {
+            const box = document.getElementById('errorBox');
+            box.style.display = 'block';
+            box.innerHTML = errors.map(e => `<p>${e}</p>`).join('');
+        }
+
+        // Show success message if coming from register
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('registered') === '1') {
+            document.getElementById('successBox').style.display = 'block';
+        }
+
+        // Clear after showing
+        sessionStorage.removeItem('login_errors');
+        sessionStorage.removeItem('login_old_email');
+    });
+
+    // ============================================
+    // CLIENT-SIDE VALIDATION BEFORE SUBMIT
+    // ============================================
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const errors   = [];
+        const email    = document.getElementById('login_email').value.trim();
+        const password = document.getElementById('login_password').value;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errors.push("Please enter a valid email address.");
+        }
+
+        if (password.length < 8) {
+            errors.push("Password must be at least 8 characters.");
+        }
+
+        if (errors.length > 0) {
+            e.preventDefault();
+            const box = document.getElementById('errorBox');
+            box.style.display = 'block';
+            box.innerHTML = errors.map(err => `<p>${err}</p>`).join('');
+        }
+    });
+
+    // ============================================
+    // PASSWORD TOGGLE (Login)
+    // ============================================
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#login_password');
+
+    togglePassword.addEventListener('click', function (e) {
+        // toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        // toggle the eye slash icon
+        this.classList.toggle('fa-eye-slash');
+    });
+</script>
+
+</body>
+</html>

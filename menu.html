@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Kain Tayo Food Hub</title>
+    <link rel="stylesheet" href="menu-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TOP NAVIGATION BAR -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo -->
+             <a href="homepage.html" class="logo">
+                <img src="logo.JFIF" alt="Kain Tayo Logo" class="nav-logo-circle">
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="MEALS"
+                    autocomplete="off"
+                >
+                <button class="search-btn" onclick="handleSearch()">Search</button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <a href="homepage.html" class="nav-tab">HOME</a>
+                <a href="#meals" class="nav-tab active">MENU</a>
+                <a href="Contact.html" class="nav-tab">CONTACT</a>
+                <a href="track-order.html" class="nav-tab">TRACK ORDERS</a>
+            </nav>
+
+            <!-- Cart Icon -->
+            <button class="cart-btn" onclick="toggleCart()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- CATEGORY TABS -->
+        <div class="category-tabs">
+            <button class="category-btn active" data-category="all" onclick="filterByCategory('all')">All</button>
+            <button class="category-btn" data-category="meals" onclick="filterByCategory('meals')">Meals</button>
+            <button class="category-btn" data-category="extras" onclick="filterByCategory('extras')">Extras</button>
+            
+        </div>
+
+        <!-- MENU GRID -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be dynamically inserted here -->
+        </div>
+
+        <!-- NO RESULTS MESSAGE -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <p>No meals found. Try a different search.</p>
+        </div>
+    </main>
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₱0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="handleCheckout()">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Kain Tayo Food Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="menu-script.js"></script>
+</body>
+</html>

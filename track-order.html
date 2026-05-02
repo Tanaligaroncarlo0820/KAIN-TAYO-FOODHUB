@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order - Kain Tayo Food Hub</title>
+    <link rel="stylesheet" href="track-order-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header / Navigation -->
+<header class="header">
+    <div class="header-container">
+        <a href="homepage.html" class="logo">
+            <img src="logo.JFIF" alt="Kain Tayo Logo" class="nav-logo-circle">
+        </a>
+        <nav class="nav-tabs">
+            <a href="homepage.html" class="nav-tab">HOME</a>
+            <a href="menu.html" class="nav-tab">MENU</a>
+            <a href="Contact.html" class="nav-tab">CONTACT</a>
+            <a href="track-order.html" class="nav-tab active">TRACK ORDERS</a>
+        </nav>
+        
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="track-container">
+
+        <!-- Track Order Form -->
+        <div class="track-form-section">
+            <h2 class="section-title">Track Your Order</h2>
+            <div class="form-group">
+                <input type="text" id="orderNumberInput" placeholder="Enter Order Number e.g., KT123456789">
+                <span class="error-message" id="orderError"></span>
+            </div>
+            <button class="track-btn" onclick="trackOrder()">Track</button>
+        </div>
+
+        <!-- Order Status Section -->
+            <div class="track-status-section" id="trackStatusSection" style="display: none;">
+                <h2 class="section-title">Order Status</h2>
+                <div class="status-container">
+                    <p><strong>Order Number:</strong> <span id="displayOrderNumber"></span></p>
+                    <p><strong>Name:</strong> <span id="displayName"></span></p>
+                    <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+                    <p><strong>Phone:</strong> <span id="displayPhone"></span></p>
+                    <p><strong>Address:</strong> <span id="displayAddress"></span></p>
+                    <p><strong>Payment:</strong> <span id="displayPayment"></span></p>
+                    <p><strong>Total:</strong> <span id="displayTotal"></span></p>
+                    <p><strong>Order Date:</strong> <span id="displayDate"></span></p>
+                    <p><strong>Items:</strong></p>
+                    <ul id="displayItems"></ul>
+
+                    <!-- Progress Tracker -->
+                    <div class="progress-tracker">
+                        <div class="step" id="step1">
+                            <div class="step-circle">1</div>
+                            <p class="step-label">Order Placed</p>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-circle">2</div>
+                            <p class="step-label">Preparing</p>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-circle">3</div>
+                            <p class="step-label">Cooking</p>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-circle">4</div>
+                            <p class="step-label">Ready</p>
+                        </div>
+                        <div class="step" id="step5">
+                            <div class="step-circle">5</div>
+                            <p class="step-label">Delivered</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="resetTrack()">Track Another Order</button>
+            </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>&copy; 2026 Kain Tayo Food Hub. All rights reserved.</p>
+</footer>
+
+<script src="track-order-script.js"></script>
+</body>
+</html>

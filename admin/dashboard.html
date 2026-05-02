@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Kain Tayo Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-logo">KT</div>
+        <div class="brand-text">
+            <span class="brand-name">KAIN TAYO</span>
+            <span class="brand-sub">Admin Panel</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+            <i class="fa fa-gauge"></i><span>Dashboard</span>
+        </a>
+        <a href="orders.html" class="nav-item">
+            <i class="fa fa-bag-shopping"></i><span>Orders</span>
+            <span class="nav-badge" id="pendingBadge">0</span>
+        </a>
+        <a href="menu.html" class="nav-item">
+            <i class="fa fa-utensils"></i><span>Menu Management</span>
+        </a>
+        <a href="sales.html" class="nav-item">
+            <i class="fa fa-chart-line"></i><span>Sales & Records</span>
+        </a>
+        <a href="users.html" class="nav-item">
+            <i class="fa fa-users"></i><span>User Management</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+            <i class="fa fa-gear"></i><span>Settings</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details">
+                <span class="admin-name" id="adminName">Admin</span>
+                <span class="admin-role" id="adminRole">Administrator</span>
+            </div>
+        </div>
+        <a href="php/logout.php" class="logout-btn">
+            <i class="fa fa-right-from-bracket"></i>
+        </a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fa fa-bars"></i>
+            </button>
+            <div class="page-title">
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's what's happening today.</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-date" id="currentDate"></div>
+            <button class="refresh-btn" onclick="loadDashboard()">
+                <i class="fa fa-rotate-right"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+        <div class="stat-card orange">
+            <div class="stat-icon"><i class="fa fa-bag-shopping"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Total Orders Today</span>
+                <span class="stat-value" id="totalOrders">0</span>
+            </div>
+            <div class="stat-trend" id="trendOrders">—</div>
+        </div>
+        <div class="stat-card yellow">
+            <div class="stat-icon"><i class="fa fa-clock"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Pending Orders</span>
+                <span class="stat-value" id="pendingOrders">0</span>
+            </div>
+            <div class="stat-trend">Needs attention</div>
+        </div>
+        <div class="stat-card blue">
+            <div class="stat-icon"><i class="fa fa-fire-burner"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Preparing</span>
+                <span class="stat-value" id="preparingOrders">0</span>
+            </div>
+            <div class="stat-trend">In kitchen</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon"><i class="fa fa-circle-check"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Completed Today</span>
+                <span class="stat-value" id="completedOrders">0</span>
+            </div>
+            <div class="stat-trend">Delivered</div>
+        </div>
+        <div class="stat-card dark">
+            <div class="stat-icon"><i class="fa fa-peso-sign"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Total Sales Today</span>
+                <span class="stat-value" id="totalSales">₱0</span>
+            </div>
+            <div class="stat-trend" id="trendSales">—</div>
+        </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="dashboard-grid">
+
+        <!-- RECENT ORDERS -->
+        <div class="dash-card wide">
+            <div class="card-header">
+                <h3><i class="fa fa-list-check"></i> Recent Orders</h3>
+                <a href="orders.html" class="view-all">View All →</a>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentOrdersTable">
+                        <tr><td colspan="7" class="empty-row">Loading orders...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TOP SELLING ITEMS -->
+        <div class="dash-card">
+            <div class="card-header">
+                <h3><i class="fa fa-fire"></i> Top Selling Items</h3>
+            </div>
+            <div class="top-items" id="topItems">
+                <div class="loading-text">Loading...</div>
+            </div>
+        </div>
+
+        <!-- ORDER STATUS BREAKDOWN -->
+        <div class="dash-card">
+            <div class="card-header">
+                <h3><i class="fa fa-chart-pie"></i> Order Breakdown</h3>
+            </div>
+            <div class="breakdown-list" id="breakdownList">
+                <div class="breakdown-item">
+                    <span class="b-label"><span class="b-dot placed"></span>Placed</span>
+                    <span class="b-value" id="bPlaced">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="b-label"><span class="b-dot preparing"></span>Preparing</span>
+                    <span class="b-value" id="bPreparing">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="b-label"><span class="b-dot cooking"></span>Cooking</span>
+                    <span class="b-value" id="bCooking">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="b-label"><span class="b-dot ready"></span>Ready</span>
+                    <span class="b-value" id="bReady">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="b-label"><span class="b-dot delivered"></span>Delivered</span>
+                    <span class="b-value" id="bDelivered">0</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- STATUS UPDATE TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/admin.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

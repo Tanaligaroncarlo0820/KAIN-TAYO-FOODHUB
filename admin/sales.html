@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Records — Kain Tayo Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-logo">KT</div>
+        <div class="brand-text"><span class="brand-name">KAIN TAYO</span><span class="brand-sub">Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa fa-gauge"></i><span>Dashboard</span></a>
+        <a href="orders.html" class="nav-item"><i class="fa fa-bag-shopping"></i><span>Orders</span><span class="nav-badge" id="pendingBadge">0</span></a>
+        <a href="menu.html" class="nav-item"><i class="fa fa-utensils"></i><span>Menu Management</span></a>
+        <a href="sales.html" class="nav-item active"><i class="fa fa-chart-line"></i><span>Sales & Records</span></a>
+        <a href="users.html" class="nav-item"><i class="fa fa-users"></i><span>User Management</span></a>
+        <a href="settings.html" class="nav-item"><i class="fa fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details"><span class="admin-name" id="adminName">Admin</span><span class="admin-role" id="adminRole">Administrator</span></div>
+        </div>
+        <a href="php/logout.php" class="logout-btn"><i class="fa fa-right-from-bracket"></i></a>
+    </div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+            <div class="page-title"><h1>Sales & Records</h1><p>Track daily earnings and transaction history</p></div>
+        </div>
+        <div class="topbar-right">
+            <input type="date" id="dateFilter" class="date-input" onchange="loadSales()">
+            <button class="refresh-btn" onclick="loadSales()"><i class="fa fa-rotate-right"></i> Refresh</button>
+        </div>
+    </div>
+
+    <!-- SALES SUMMARY CARDS -->
+    <div class="stats-grid">
+        <div class="stat-card orange">
+            <div class="stat-icon"><i class="fa fa-peso-sign"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Total Sales Today</span>
+                <span class="stat-value" id="salesToday">₱0.00</span>
+            </div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon"><i class="fa fa-circle-check"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Completed Orders</span>
+                <span class="stat-value" id="completedToday">0</span>
+            </div>
+        </div>
+        <div class="stat-card blue">
+            <div class="stat-icon"><i class="fa fa-calendar-week"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Sales This Week</span>
+                <span class="stat-value" id="salesWeek">₱0.00</span>
+            </div>
+        </div>
+        <div class="stat-card dark">
+            <div class="stat-icon"><i class="fa fa-calendar"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Sales This Month</span>
+                <span class="stat-value" id="salesMonth">₱0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAILY SUMMARY TABLE -->
+    <div class="dash-card">
+        <div class="card-header">
+            <h3><i class="fa fa-table"></i> Daily Sales Summary</h3>
+        </div>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Total Orders</th>
+                        <th>Completed</th>
+                        <th>Total Revenue</th>
+                        <th>Avg. Order Value</th>
+                    </tr>
+                </thead>
+                <tbody id="dailySalesTable">
+                    <tr><td colspan="5" class="empty-row">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TRANSACTION LIST -->
+    <div class="dash-card">
+        <div class="card-header">
+            <h3><i class="fa fa-receipt"></i> Transaction Records</h3>
+            <div class="card-actions">
+                <input type="text" id="salesSearch" placeholder="Search order number..." oninput="searchSales()" class="search-inline">
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Payment Method</th>
+                        <th>Subtotal</th>
+                        <th>Delivery Fee</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsTable">
+                    <tr><td colspan="8" class="empty-row">Loading transactions...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/admin.js"></script>
+<script src="js/sales.js"></script>
+</body>
+</html>

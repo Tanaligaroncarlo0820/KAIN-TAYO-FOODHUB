@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .error-box {
+            background-color: #FEE2E2;
+            border: 2px solid #EF4444;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+        .error-box p {
+            color: #991B1B;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin: 0.2rem 0;
+        }
+        .error-box p::before {
+            content: "✕ ";
+            font-weight: 700;
+        }
+        .password-strength {
+            margin-top: -0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #6B7280;
+            padding: 0 0.25rem;
+        }
+        .strength-bar {
+            height: 5px;
+            border-radius: 5px;
+            margin-top: 0.3rem;
+            background-color: #E5E7EB;
+        }
+        .strength-bar .fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="box signup active">
+
+        <!-- LEFT SIDE -->
+        <div class="left">
+            <h2 class="left-infos">HELLO THERE</h2>
+            <p class="left-info">
+                Join us today and enjoy<br>
+                fast and easy food ordering.
+            </p>
+            <img src="fries.PNG" alt="Welcome Image" class="left-image">
+        </div>
+
+        <!-- RIGHT SIDE (SIGNUP FORM) -->
+        <div class="right signup-form">
+            <h1>SIGN UP</h1>
+
+            <!-- ERROR MESSAGES (injected by JS from sessionStorage) -->
+            <div class="error-box" id="errorBox" style="display:none;"></div>
+
+            <form method="POST" action="register.php" id="registerForm">
+
+                <div class="input-box signup-input">
+                    <i class="fa fa-user"></i>
+                    <input type="text" name="signup_fullname" id="signup_fullname" placeholder="Full Name" required>
+                </div>
+
+                <div class="input-box signup-input">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" name="signup_email" id="signup_email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-box signup-input">
+                    <i class="fa fa-phone"></i>
+                    <input type="tel" name="signup_contact" id="signup_contact" placeholder="Contact Number (e.g. 09123456789)" required>
+                </div>
+
+                <div class="input-box signup-input">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="signup_password" id="signup_password" placeholder="Password" required>
+                    
+                </div>
+
+                <!-- Password Strength -->
+                <div class="password-strength">
+                    <span id="strengthText">Password strength: —</span>
+                    <div class="strength-bar">
+                        <div class="fill" id="strengthFill"></div>
+                    </div>
+                </div>
+
+                <div class="input-box signup-input">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="signup_confirm" id="signup_confirm" placeholder="Confirm Password" required>
+                   
+                </div>
+
+                <div class="input-box signup-input" style="background: none; box-shadow: none; gap: 0.75rem;">
+                    <input type="checkbox" name="signup_terms" id="terms" style="width: 16px; height: 16px; accent-color: #F97316;">
+                    <label for="terms" style="font-size: 0.85rem; color: #6B7280;">
+                        I agree to the <a href="#" style="color: #F97316; font-weight: 600;">Terms & Conditions</a>
+                    </label>
+                </div>
+
+                <button type="submit" name="signup" class="btn">Sign Up</button>
+            </form>
+
+            <p class="account-infoo">
+                Already have an account?
+                <a href="index.html">Login</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // RESTORE OLD VALUES FROM SESSIONSTORAGE
+    // ============================================
+    window.addEventListener('DOMContentLoaded', () => {
+        const old = JSON.parse(sessionStorage.getItem('register_old') || '{}');
+        const errors = JSON.parse(sessionStorage.getItem('register_errors') || '[]');
+
+        if (old.full_name) document.getElementById('signup_fullname').value = old.full_name;
+        if (old.email)     document.getElementById('signup_email').value     = old.email;
+        if (old.phone)     document.getElementById('signup_contact').value   = old.phone;
+
+        if (errors.length > 0) {
+            const box = document.getElementById('errorBox');
+            box.style.display = 'block';
+            box.innerHTML = errors.map(e => `<p>${e}</p>`).join('');
+        }
+
+        // Clear after showing
+        sessionStorage.removeItem('register_old');
+        sessionStorage.removeItem('register_errors');
+    });
+
+    // ============================================
+    // CLIENT-SIDE VALIDATION BEFORE SUBMIT
+    // ============================================
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        const errors = [];
+
+        const fullName = document.getElementById('signup_fullname').value.trim();
+        const email    = document.getElementById('signup_email').value.trim();
+        const phone    = document.getElementById('signup_contact').value.trim();
+        const password = document.getElementById('signup_password').value;
+        const confirm  = document.getElementById('signup_confirm').value;
+        const terms    = document.getElementById('terms').checked;
+
+        // Full Name
+        if (fullName.length < 3) {
+            errors.push("Full name must be at least 3 characters.");
+        } else if (!/^[a-zA-Z\s]+$/.test(fullName)) {
+            errors.push("Full name must contain letters only.");
+        }
+
+        // Email
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errors.push("Please enter a valid email address.");
+        }
+
+        // Phone
+        if (!/^(\+63|0)[0-9]{10}$/.test(phone)) {
+            errors.push("Please enter a valid PH number (e.g. 09123456789).");
+        }
+
+        // Password
+        if (password.length < 8) {
+            errors.push("Password must be at least 8 characters.");
+        } else if (!/[A-Z]/.test(password)) {
+            errors.push("Password must have at least one uppercase letter.");
+        } else if (!/[a-z]/.test(password)) {
+            errors.push("Password must have at least one lowercase letter.");
+        } else if (!/[0-9]/.test(password)) {
+            errors.push("Password must have at least one number.");
+        } else if (!/[\W_]/.test(password)) {
+            errors.push("Password must have at least one special character.");
+        }
+
+        // Confirm Password
+        if (password !== confirm) {
+            errors.push("Passwords do not match.");
+        }
+
+        // Terms
+        if (!terms) {
+            errors.push("You must agree to the Terms and Conditions.");
+        }
+
+        if (errors.length > 0) {
+            e.preventDefault();
+            const box = document.getElementById('errorBox');
+            box.style.display = 'block';
+            box.innerHTML = errors.map(err => `<p>${err}</p>`).join('');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+
+    // ============================================
+    // PASSWORD STRENGTH INDICATOR
+    // ============================================
+    document.getElementById('signup_password').addEventListener('input', function() {
+        const val = this.value;
+        let score = 0;
+
+        if (val.length >= 8)     score++;
+        if (/[A-Z]/.test(val))   score++;
+        if (/[a-z]/.test(val))   score++;
+        if (/[0-9]/.test(val))   score++;
+        if (/[\W_]/.test(val))   score++;
+
+        const levels = [
+            { label: '—',           color: '#E5E7EB', width: '0%'    },
+            { label: 'Weak',        color: '#EF4444', width: '25%'   },
+            { label: 'Fair',        color: '#F97316', width: '50%'   },
+            { label: 'Good',        color: '#EAB308', width: '75%'   },
+            { label: 'Strong',      color: '#10B981', width: '90%'   },
+            { label: 'Very Strong', color: '#059669', width: '100%'  },
+        ];
+
+        const level = levels[score] || levels[0];
+        document.getElementById('strengthText').textContent = `Password strength: ${level.label}`;
+        document.getElementById('strengthFill').style.width           = level.width;
+        document.getElementById('strengthFill').style.backgroundColor = level.color;
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+     background-image: url("https://i.pinimg.com/1200x/1b/dd/73/1bdd73093e84ff2542db3374a0735665.jpg");
+    background-repeat: no-repeat;      
+    background-position: center;
+    background-size: cover;            
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    width:1100px;
+    height:600px;
+    position:relative;
+}
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%; 
+    width: 5px; 
+    height: 100%;
+    background: rgb(255, 230, 130); /* semi-transparent white line */
+    transform: rotate(0deg); /* straight vertical */
+    z-index: 10; 
+}
+
+.box{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: rgba(255, 255, 255, .10); /* soft white transparency */
+    backdrop-filter: blur(8px);           
+    -webkit-backdrop-filter: blur(5px);   /* Safari support */
+    border-radius:15px;
+    display:flex;
+    overflow:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition:0.5s ease;
+}
+
+.box.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.left,.right{
+    width:50%;
+    padding:40px;
+    color:#f99a00;
+}
+
+h1,h2{
+    margin-bottom:15px;
+    font-size: 50px;
+}
+h1{
+    margin-left: 150px;
+    margin-top: 40px;
+}
+.signup .right h1 {
+    margin-top: -5px;   
+    margin-left: 150px; 
+    margin-bottom: -2px;
+}
+
+h2{
+    margin-left: 30px;
+    margin-top: 40px;
+}
+
+p{
+    font-size:30px;
+}
+.right-info {
+    font-size: 30px;          
+    color: #ffffff;              
+    line-height: 1.6;         
+    margin-top: 20px;
+    margin-left: 70px;         
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.left-info {
+    font-size: 30px;          
+    color: #ffffff;              
+    line-height: 1.6;         
+    margin-top: 20px;
+    margin-left: 40px;         
+    text-align: justify;
+    text-justify: inter-word;
+} 
+
+.left-infos {
+    font-size: 48px;          
+     color:#ff9100;            
+    line-height: 1.6;        
+    margin-top: -10px;
+    text-align: center;
+} 
+
+
+.account-info {
+    font-size: 22px;      
+    color: #ffffff;          
+    text-align: center;    
+    margin-top: 20px;     
+}
+
+.account-info a {
+    color: rgb(255, 255, 255);
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.account-info a:hover {
+    color: orange;
+}
+
+.account-infoo a {
+    color: rgb(0, 0, 0);
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.account-infoo a:hover {
+    color: rgb(206, 100, 0);
+}
+
+.account-infoo {
+    font-size: 22px;       
+    color: #000000;         
+    text-align: center;   
+    margin-top: 10px;     
+    font-weight:bold;
+}
+
+.input-box {
+    position: relative;
+    margin-top: 30px;
+    transition: transform 0.3s, box-shadow 0.3s;
+     border-radius: 25px;
+}
+
+.input-box:hover {
+    transform: scale(1.02); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9); 
+}
+
+.input-box i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    pointer-events: none;
+    transition: color 0.3s; 
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px 15px 15px 45px; 
+    border: none;
+    border-radius: 25px;
+    outline: none;
+    font-size: 19px;
+    height: 50px;
+}
+
+/* sign up form */ 
+.signup-form .signup-input {
+    margin-top: 15px; 
+}
+
+.signup-form .signup-input input {
+    height: 48px;          
+    font-size: 17px;
+}
+
+.signup-form .signup-input:hover {
+    box-shadow: 0 4px 18px rgba(255, 165, 0, 0.6);
+}
+
+.signup-form .signup-input i {
+    color: #000000; 
+}
+
+
+
+.btn{
+    width: 100%;
+    padding: 15px;           
+    margin-top: 20px;        
+    border: none;
+    border-radius: 25px;    
+    background: orange;
+    color: #000000;
+    font-weight: bold;
+    font-size: 23px;        
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.btn:hover {
+    background: darkorange;   
+    transform: scale(1.05);   
+}
+
+
+.toggle{
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.toggle2{
+    color:#000000;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+
+.right-image {
+    display: block;
+    margin: 35px auto 0;    
+    width: 260px;            
+    height: 260px;
+    border-radius: 50%;      
+    object-fit: cover;
+    
+    /* glow + depth */
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+
+    /* animation */
+    animation: spin 18s linear infinite;
+
+}
+
+/* rotation animation */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+} 
+
+
+
+.left-image {
+    display: block;
+    margin: 5px 60px;    
+    width: 340px;            
+    height: 340px;   
+    object-fit: cover;
+    animation: floatIn 3s ease-out forwards, float 4s ease-in-out infinite;
+}
+
+/* entrance animation */
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* continuous floating */
+@keyframes float {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* style.css - Add this to the end of your existing file */
+
+.input-box {
+    position: relative; /* Essential for absolute positioning of children */
+}
+
+/* Base style for the eye icon */
+.input-box i.toggle-password {
+    position: absolute;
+    right: 15px; /* Adjust as needed */
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6B7280; /* A neutral color */
+    z-index: 10; /* Ensure it's on top */
+    transition: color 0.3s;
+}
+
+/* Change color when active or being interacted with */
+.input-box i.toggle-password:hover {
+    color: #F97316; /* Change to your primary accent color */
+}
+
+/* Adjust padding for password inputs to make room for the icon */
+.input-box input[type="password"],
+.input-box input[type="text"] {
+    padding-right: 40px !important; /* Make sure text doesn't hide behind the icon */
+}
+
+/* Ensure Font Awesome is correctly styled if needed */
+.fa, .fas, .far, .fal, .fad, .fab {
+    font-size: 1.1rem; /* Adjust if the icons are too small/large */
+}
+

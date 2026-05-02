@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Kain Tayo Food Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #1F2937;
+            background-color: #FFF7ED;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           HEADER
+        ============================================ */
+        .header {
+            background: linear-gradient(90deg, #F97316 0%, #EA580C 100%);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .nav-logo-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-text {
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background-color: #3F3F3F;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .nav-logo-circle {
+    width: 60px;   /* ← change to resize */
+    height: 60px;  /* ← change to resize */
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    margin-left: -40px;
+}
+
+        .nav-tab:hover,
+        .nav-tab.active {
+            background-color: #FFFFFF;
+            color: #F97316;
+            border-color: #F97316;
+        }
+
+        /* ============================================
+           HERO BANNER
+        ============================================ */
+        .contact-hero {
+            background: linear-gradient(135deg, #f7e9d7 0%, #fcdeb1 100%);
+            padding: 10rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #FDBA74 0%, #F97316 100%);
+            border-radius: 50%;
+            opacity: 0.15;
+            filter: blur(80px);
+            top: -100px;
+            right: -100px;
+        }
+
+        .contact-hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(60px);
+            bottom: -80px;
+            left: -80px;
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .contact-hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #F97316;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            margin-top: -100px;
+        }
+
+        .contact-hero p {
+            font-size: 1.5rem;
+            color: #1F2937;
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           CONTACT INFO CARDS
+        ============================================ */
+        .info-section {
+            background-color: #FFFFFF;
+            padding: 4rem 2rem;
+        }
+
+        .info-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+       .info-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #FFE8CC 0%, #FDDBA8 100%); /* ← darker cream */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12); /* ← slightly stronger shadow */
+    border: 1px solid #FDBA74; /* ← orange-tinted border */
+    transition: all 0.3s ease;
+}
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(249, 115, 22, 0.15);
+        }
+
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #F97316;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            font-size: 1.75rem;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover .info-icon {
+            transform: scale(1.1);
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: #000000;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .info-card a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .info-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           CONTACT FORM + MAP SECTION
+        ============================================ */
+        .contact-main {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFFBF5 100%);
+        }
+
+        .contact-main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: stretch;
+        }
+
+        /* Form Card */
+        .form-card {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-card h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-card .form-subtitle {
+            font-size: 0.95rem;
+            color: #6B7280;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #1F2937;
+            background-color: #FAFAFA;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #F97316;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #9CA3AF;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(90deg, #F97316 0%, #EA580C 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Success Message */
+        .success-msg {
+            display: none;
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border: 2px solid #10B981;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            color: #065F46;
+            font-weight: 600;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* Right Side */
+        .contact-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Map Placeholder */
+        .map-card {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.75rem;
+            color: #FFFFFF;
+        }
+
+        .map-placeholder span {
+            font-size: 3rem;
+        }
+
+        .map-placeholder p {
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .map-info {
+            padding: 1.5rem;
+        }
+
+        .map-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-info p {
+            font-size: 0.9rem;
+            color: #6B7280;
+            font-weight: 300;
+        }
+
+        /* Hours Card */
+        .hours-card {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .hours-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #F3F4F6;
+            font-size: 0.9rem;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row .day {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .hours-row .time {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        .hours-row .time.closed {
+            color: #EF4444;
+        }
+
+        .open-badge {
+            display: inline-block;
+            background-color: #ECFDF5;
+            color: #10B981;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            margin-left: 0.5rem;
+        }
+
+        /* ============================================
+           CTA SECTION
+        ============================================ */
+        .cta {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.125rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .btn-white {
+            padding: 1rem 2.5rem;
+            background-color: #FFFFFF;
+            color: #F97316;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-white:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background-color: #1F2937;
+            color: #FFFFFF;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           ANIMATIONS
+        ============================================ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .contact-main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 { font-size: 2.5rem; }
+            .nav-tabs { gap: 0.5rem; }
+            .nav-tab { padding: 0.6rem 1rem; font-size: 0.85rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .cta h2 { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .contact-hero h1 { font-size: 2rem; }
+            .contact-hero p { font-size: 1rem; }
+            .form-card { padding: 1.5rem; }
+            .header-container { flex-wrap: wrap; justify-content: center; }
+            .nav-tabs { justify-content: center; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <a href="homepage.html" class="logo">
+                <img src="logo.JFIF" alt="Kain Tayo Logo" class="nav-logo-circle">
+            </a>
+            <nav class="nav-tabs">
+                <a href="homepage.html" class="nav-tab">HOME</a>
+                <a href="menu.html" class="nav-tab">MENU</a>
+                <a href="contact.html" class="nav-tab active">CONTACT</a>
+                <a href="track-order.html" class="nav-tab">TRACK ORDERS</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <h1>Get In Touch</h1>
+            <p>Have a question or feedback? We'd love to hear from you. Reach out and we'll respond as soon as possible!</p>
+        </div>
+    </section>
+
+    <!-- INFO CARDS -->
+    <section class="info-section">
+        <div class="info-container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>Our Location</h3>
+                    <p>123 Food Street, Quezon City<br>Metro Manila, Philippines</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p><a href="tel:+639123456789">+63 912 345 6789</a><br>
+                    <a href="tel:+6328123456">+63 2 8123 456</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📧</div>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:hello@kaintayo.com">hello@kaintayo.com</a><br>
+                    <a href="mailto:support@kaintayo.com">support@kaintayo.com</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🚚</div>
+                    <h3>Delivery Hours</h3>
+                    <p>Mon – Sat: 7:00 AM – 9:00 PM<br>Sunday: 8:00 AM – 7:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- FORM + MAP -->
+<section class="contact-main">
+    <div class="contact-main-container">
+
+        <!-- LEFT: MAP -->
+        <div class="map-card">
+            <div class="map-placeholder">
+                <span>🗺️</span>
+                <p>123 Food Street, Quezon City</p>
+            </div>
+            <div class="map-info">
+                <h3>Find Us Here</h3>
+                <p>Near the corner of Katipunan Ave. Look for the orange signage — you can't miss us!</p>
+            </div>
+        </div>
+
+        <!-- RIGHT: HOURS -->
+        <div class="hours-card">
+            <h3>🕐 Operating Hours</h3>
+            <div class="hours-list">
+                <div class="hours-row">
+                    <span class="day">Monday</span>
+                    <span class="time">7:00 AM – 9:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Tuesday</span>
+                    <span class="time">7:00 AM – 9:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Wednesday</span>
+                    <span class="time">7:00 AM – 9:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Thursday</span>
+                    <span class="time">7:00 AM – 9:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Friday</span>
+                    <span class="time">7:00 AM – 10:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Saturday</span>
+                    <span class="time">7:00 AM – 10:00 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Sunday</span>
+                    <span class="time">8:00 AM – 7:00 PM</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Ready to Order?</h2>
+            <p>Skip the wait and order your favorite silog meals online. Fast, fresh, and delivered to your door!</p>
+            <a href="menu.html" class="btn-white">Browse Menu</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Kain Tayo Food Hub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const successMsg = document.getElementById('successMsg');
+            successMsg.style.display = 'block';
+            event.target.reset();
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+
+</body>
+</html>

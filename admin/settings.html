@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings — Kain Tayo Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-logo">KT</div>
+        <div class="brand-text"><span class="brand-name">KAIN TAYO</span><span class="brand-sub">Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa fa-gauge"></i><span>Dashboard</span></a>
+        <a href="orders.html" class="nav-item"><i class="fa fa-bag-shopping"></i><span>Orders</span><span class="nav-badge" id="pendingBadge">0</span></a>
+        <a href="menu.html" class="nav-item"><i class="fa fa-utensils"></i><span>Menu Management</span></a>
+        <a href="sales.html" class="nav-item"><i class="fa fa-chart-line"></i><span>Sales & Records</span></a>
+        <a href="users.html" class="nav-item"><i class="fa fa-users"></i><span>User Management</span></a>
+        <a href="settings.html" class="nav-item active"><i class="fa fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details"><span class="admin-name" id="adminName">Admin</span><span class="admin-role" id="adminRole">Administrator</span></div>
+        </div>
+        <a href="php/logout.php" class="logout-btn"><i class="fa fa-right-from-bracket"></i></a>
+    </div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+            <div class="page-title"><h1>Settings</h1><p>Configure your food hub system</p></div>
+        </div>
+    </div>
+
+    <div class="settings-grid">
+
+
+   <!-- ============================================
+     REPLACE THE ORDER SETTINGS CARD IN settings.html
+     ============================================ -->
+
+        <!-- ORDER SETTINGS -->
+        <div class="dash-card">
+            <div class="card-header">
+                <h3><i class="fa fa-bag-shopping"></i> Order Settings</h3>
+                <!-- LIVE PREVIEW BADGE -->
+                <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+                    <span style="font-size:0.78rem;color:#6B7280;font-weight:500;">
+                        Current:
+                    </span>
+                    <span style="background:rgba(249,115,22,0.1);color:#EA580C;padding:0.25rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:700;">
+                        Fee: <span id="previewDeliveryFee">₱50.00</span>
+                    </span>
+                    <span style="background:rgba(16,185,129,0.1);color:#059669;padding:0.25rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:700;">
+                        ETA: <span id="previewDeliveryTime">30-45 minutes</span>
+                    </span>
+                </div>
+            </div>
+            <div class="modal-body">
+
+                <div class="form-group">
+                    <label>Delivery Fee (₱)</label>
+                    <input type="number"
+                        id="deliveryFee"
+                        value="50"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 50">
+                    <small style="color:#9CA3AF;font-size:0.75rem;">
+                        This fee will be applied to all customer orders automatically.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Estimated Delivery Time</label>
+                    <input type="text"
+                        id="deliveryTime"
+                        value="30-45 minutes"
+                        placeholder="e.g. 30-45 minutes">
+                    <small style="color:#9CA3AF;font-size:0.75rem;">
+                        Shown to customers on checkout and track order pages.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Order Auto-Refresh Interval (seconds)</label>
+                    <input type="number"
+                        id="refreshInterval"
+                        value="30"
+                        min="10"
+                        placeholder="e.g. 30">
+                    <small style="color:#9CA3AF;font-size:0.75rem;">
+                        How often the admin orders page auto-refreshes. Minimum 10 seconds.
+                    </small>
+                </div>
+
+                <button class="btn-primary" onclick="saveOrderSettings()">
+                    <i class="fa fa-save"></i> Save Settings
+                </button>
+
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/admin.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

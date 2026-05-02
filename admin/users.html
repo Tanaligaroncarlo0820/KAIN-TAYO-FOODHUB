@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management — Kain Tayo Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .role-badge.admin {
+            background: rgba(249,115,22,0.12);
+            color: #EA580C;
+            border: 1px solid rgba(249,115,22,0.3);
+        }
+        .section-count {
+            background: var(--light-gray, #F3F4F6);
+            color: var(--gray, #6B7280);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            margin-left: 0.5rem;
+        }
+        .cust-avatar {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .admin-avatar-sm {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1F2937, #374151);
+            color: #F97316;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .name-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .pw-wrapper { position: relative; }
+        .pw-wrapper input { padding-right: 2.5rem !important; }
+        .pw-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9CA3AF;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .pw-toggle:hover { color: #F97316; }
+        .pw-match-hint {
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            font-weight: 500;
+            min-height: 1rem;
+        }
+        .pw-match-hint.match   { color: #10B981; }
+        .pw-match-hint.nomatch { color: #EF4444; }
+        .user-stats-row {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem 2rem 0;
+            flex-wrap: wrap;
+        }
+        .user-stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .user-stat-pill span { font-size: 1.1rem; font-weight: 800; }
+        .pill-admin { background: rgba(249,115,22,0.1); color: #EA580C; }
+        .pill-cust  { background: rgba(59,130,246,0.1); color: #2563EB; }
+        .pill-total { background: #F3F4F6; color: #1F2937; }
+
+        /* Self-account indicator */
+        .you-badge {
+            background: rgba(16,185,129,0.1);
+            color: #059669;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+            margin-left: 0.35rem;
+            border: 1px solid rgba(16,185,129,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-logo">KT</div>
+        <div class="brand-text">
+            <span class="brand-name">KAIN TAYO</span>
+            <span class="brand-sub">Admin Panel</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa fa-gauge"></i><span>Dashboard</span></a>
+        <a href="orders.html"    class="nav-item"><i class="fa fa-bag-shopping"></i><span>Orders</span><span class="nav-badge" id="pendingBadge">0</span></a>
+        <a href="menu.html"      class="nav-item"><i class="fa fa-utensils"></i><span>Menu Management</span></a>
+        <a href="sales.html"     class="nav-item"><i class="fa fa-chart-line"></i><span>Sales & Records</span></a>
+        <a href="users.html"     class="nav-item active"><i class="fa fa-users"></i><span>User Management</span></a>
+        <a href="settings.html"  class="nav-item"><i class="fa fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details">
+                <span class="admin-name" id="adminName">Admin</span>
+                <span class="admin-role" id="adminRole">Administrator</span>
+            </div>
+        </div>
+        <a href="php/logout.php" class="logout-btn"><i class="fa fa-right-from-bracket"></i></a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+            <div class="page-title">
+                <h1>User Management</h1>
+                <p>Manage admin accounts and registered customers</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <button class="refresh-btn" onclick="loadUsers()">
+                <i class="fa fa-rotate-right"></i> Refresh
+            </button>
+            <button class="btn-primary" onclick="openAddAdminModal()">
+                <i class="fa fa-user-shield"></i> Add Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="user-stats-row">
+        <div class="user-stat-pill pill-total">
+            <i class="fa fa-users"></i>
+            <span id="statTotal">0</span> Total Users
+        </div>
+        <div class="user-stat-pill pill-admin">
+            <i class="fa fa-user-shield"></i>
+            <span id="statAdmins">0</span> Admins
+        </div>
+        <div class="user-stat-pill pill-cust">
+            <i class="fa fa-user"></i>
+            <span id="statCustomers">0</span> Customers
+        </div>
+    </div>
+
+    <!-- ADMIN ACCOUNTS TABLE -->
+    <div style="padding: 1.5rem 2rem 0;">
+        <div class="dash-card">
+            <div class="card-header">
+                <h3>
+                    <i class="fa fa-user-shield"></i>
+                    Admin Accounts
+                    <span class="section-count" id="adminCount">0</span>
+                </h3>
+                <input type="text"
+                       id="adminSearch"
+                       placeholder="Search admins..."
+                       oninput="searchAdmins()"
+                       class="search-inline">
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Date Added</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminsTable">
+                        <tr><td colspan="7" class="empty-row">Loading admin accounts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTERED CUSTOMERS TABLE -->
+    <div style="padding: 1rem 2rem 2rem;">
+        <div class="dash-card">
+            <div class="card-header">
+                <h3>
+                    <i class="fa fa-user"></i>
+                    Registered Customers
+                    <span class="section-count" id="customerCount">0</span>
+                </h3>
+                <input type="text"
+                       id="customerSearch"
+                       placeholder="Search customers..."
+                       oninput="searchCustomers()"
+                       class="search-inline">
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Registered</th>
+                            <th>Total Orders</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTable">
+                        <tr><td colspan="7" class="empty-row">Loading customers...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end main-content -->
+
+
+<!-- ============================================
+     ADD / EDIT ADMIN MODAL
+     ============================================ -->
+<div class="modal-overlay" id="adminModal" style="display:none;">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="adminModalTitle">
+                <i class="fa fa-user-shield"></i> Add Admin Account
+            </h3>
+            <button class="modal-close" onclick="closeModal('adminModal')">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="adminForm" onsubmit="return false;">
+                <input type="hidden" id="adminId">
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text"
+                               id="adminFullName"
+                               placeholder="Enter full name"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username *</label>
+                        <input type="text"
+                               id="adminUsername"
+                               placeholder="Enter username"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email"
+                           id="adminEmail"
+                           placeholder="Enter email address"
+                           required>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label id="pwLabel">Password *</label>
+                        <div class="pw-wrapper">
+                            <input type="password"
+                                   id="adminPassword"
+                                   placeholder="Enter password"
+                                   oninput="checkPwMatch()">
+                            <button type="button"
+                                    class="pw-toggle"
+                                    onclick="togglePw('adminPassword', this)">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                        </div>
+                        <small id="adminPwHint"
+                               style="color:#9CA3AF;font-size:0.75rem;display:none;">
+                            Leave blank to keep current password.
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password *</label>
+                        <div class="pw-wrapper">
+                            <input type="password"
+                                   id="adminPasswordConfirm"
+                                   placeholder="Confirm password"
+                                   oninput="checkPwMatch()">
+                            <button type="button"
+                                    class="pw-toggle"
+                                    onclick="togglePw('adminPasswordConfirm', this)">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="pw-match-hint" id="pwMatchHint"></div>
+                    </div>
+                </div>
+
+                <!-- Role locked to Admin only -->
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="adminRole" disabled>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <small style="color:#9CA3AF;font-size:0.75rem;">
+                        Only Admin accounts can be created through this panel.
+                    </small>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button"
+                            class="btn-secondary"
+                            onclick="closeModal('adminModal')">
+                        Cancel
+                    </button>
+                    <button type="button"
+                            class="btn-primary"
+                            id="saveAdminBtn"
+                            onclick="saveAdmin()">
+                        <i class="fa fa-save"></i> Save Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================
+     EDIT CUSTOMER MODAL
+     ============================================ -->
+<div class="modal-overlay" id="customerModal" style="display:none;">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="customerModalTitle">
+                <i class="fa fa-user-pen"></i> Edit Customer
+            </h3>
+            <button class="modal-close" onclick="closeModal('customerModal')">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="customerForm" onsubmit="return false;">
+                <input type="hidden" id="customerId">
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text"
+                               id="customerName"
+                               placeholder="Enter full name"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel"
+                               id="customerPhone"
+                               placeholder="e.g. 09123456789"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email"
+                           id="customerEmail"
+                           placeholder="Enter email address"
+                           required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button"
+                            class="btn-secondary"
+                            onclick="closeModal('customerModal')">
+                        Cancel
+                    </button>
+                    <button type="button"
+                            class="btn-primary"
+                            id="saveCustomerBtn"
+                            onclick="saveCustomer()">
+                        <i class="fa fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================
+     DELETE CONFIRM MODAL
+     ============================================ -->
+<div class="modal-overlay" id="deleteModal" style="display:none;">
+    <div class="modal-box small">
+        <div class="modal-header">
+            <h3><i class="fa fa-triangle-exclamation"></i> Confirm Delete</h3>
+            <button class="modal-close" onclick="closeModal('deleteModal')">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete
+                <strong id="deleteTargetName"></strong>?
+            </p>
+            <p style="color:#6B7280;font-size:0.85rem;margin-top:0.5rem;"
+               id="deleteWarningText">
+                This action cannot be undone.
+            </p>
+            <input type="hidden" id="deleteTargetId">
+            <input type="hidden" id="deleteTargetType">
+            <div class="modal-actions">
+                <button class="btn-secondary"
+                        onclick="closeModal('deleteModal')">
+                    Cancel
+                </button>
+                <button class="btn-danger"
+                        id="confirmDeleteBtn"
+                        onclick="confirmDelete()">
+                    <i class="fa fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+<script src="js/admin.js"></script>
+<script src="js/users.js"></script>
+</body>
+</html>

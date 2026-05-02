@@ -1,0 +1,635 @@
+/* ============================================
+   KAIN TAYO FOOD HUB - STYLESHEET
+   Design: Modern Food Ordering Landing Page
+   Color Palette: Orange (#F97316), Cream (#FFF7ED), Dark Text (#1F2937)
+   Typography: Poppins Font Family
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #1F2937;
+    background-color: #FFF7ED;
+    line-height: 1.6;
+}
+/* ============================================
+   NAVBAR / HEADER - Menu Page Style
+   ============================================ */
+.header {
+    background: linear-gradient(90deg, #F97316 0%, #EA580C 100%);
+    padding: 1rem ;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.nav-logo-circle {
+    width: 60px;   /* ← change to resize */
+    height: 60px;  /* ← change to resize */
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    margin-left: -40px;
+    margin-right: 320px;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 1rem;
+    flex-shrink: 0;
+    margin-left: 400px;
+}
+
+.nav-tab {
+    padding: 0.75rem 1.5rem;
+    background-color: #3F3F3F;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.nav-tab:hover,
+.nav-tab.active {
+    background-color: #FFFFFF;
+    color: #F97316;
+    border-color: #F97316;
+}
+
+.cart-btn {
+    position: relative;
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.cart-btn:hover {
+    transform: scale(1.1);
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #FFFFFF;
+    color: #F97316;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* ============================================
+   Keep rest of previous homestyle.css unchanged
+   ============================================ */
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+    padding-top: 8rem;
+    padding-bottom: 5rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f7e9d7 0%, #fcdeb1 100%);
+}
+
+.hero-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 2rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero-left {
+    animation: fadeInLeft 0.8s ease-out;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #F97316;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+    margin-top: -200px;
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    color: #1F2937;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+
+.btn {
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-primary {
+    background-color: #F97316;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: #EA580C;
+}
+
+.btn-secondary {
+    background-color: #FFFFFF;
+    color: #F97316;
+}
+
+.btn-secondary:hover {
+    background-color: #FFF7ED;
+}
+
+/* ============================================
+   HERO RIGHT - VISUAL SECTION
+   ============================================ */
+
+.hero-right {
+    position: relative;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Orange Curved Accent */
+.orange-accent {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: linear-gradient(135deg, #FDBA74 0%, #F97316 100%);
+    border-radius: 50%;
+    opacity: 0.2;
+    filter: blur(60px);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Main Logo Circle */
+.logo-circle {
+    position: relative;
+    z-index: 10;
+    width: 350px;
+    height: 350px;
+    background-color: transparent;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+.logo-content img {
+    width: 600px;
+    height: 600px;
+    margin-top: -50px;
+    margin-left: 90px;
+}
+.logo-content {
+    text-align: center;
+}
+
+.logo-badge {
+    font-size: 0.875rem;
+    color: #FDBA74;
+    letter-spacing: 2px;
+}
+
+/* Floating Food Plates */
+.food-plate {
+    position: absolute;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.food-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.food-plate:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.food-plate-1 {
+    width: 128px;
+    height: 128px;
+    top: 40px;
+    left: 40px;
+    transform: rotate(-12deg);
+    padding: 8px;
+}
+
+.food-plate-2 {
+    width: 160px;
+    height: 160px;
+    bottom: 80px;
+    right: 80px;
+    transform: rotate(12deg);
+    padding: 8px;
+}
+
+.food-plate-3 {
+    width: 112px;
+    height: 112px;
+    bottom: 40px;
+    left: 33.33%;
+    transform: rotate(-6deg);
+    padding: 8px;
+}
+
+/* ============================================
+   FEATURES SECTION
+   ============================================ */
+
+.features {
+    padding: 5rem 2rem;
+    background-color: #FFFFFF;
+}
+
+.features-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.features-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 1rem;
+}
+
+.features-subtitle {
+    font-size: 1.125rem;
+    color: #6B7280;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+}
+
+.feature-card {
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    box-shadow: 0 20px 50px rgba(249, 115, 22, 0.3);
+    transform: scale(1.1);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    font-size: 30px;
+    background-color: #F97316;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 0.75rem;
+}
+
+.feature-description {
+    font-size: 1rem;
+    color: #000000;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+
+.cta {
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+    text-align: center;
+}
+
+.cta-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 1.5rem;
+}
+
+.cta-subtitle {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    background-color: #1F2937;
+    color: #FFFFFF;
+    padding: 2rem;
+    text-align: center;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.footer p {
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .navbar-menu {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-right {
+        height: 350px;
+        margin-top: 2rem;
+    }
+
+    .logo-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .logo-text {
+        font-size: 1.5rem;
+    }
+
+    .food-plate-1 {
+        width: 100px;
+        height: 100px;
+        top: 20px;
+        left: 20px;
+    }
+
+    .food-plate-2 {
+        width: 120px;
+        height: 120px;
+        bottom: 60px;
+        right: 60px;
+    }
+
+    .food-plate-3 {
+        width: 80px;
+        height: 80px;
+    }
+
+    .features-title {
+        font-size: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .cta-title {
+        font-size: 2rem;
+    }
+
+    .cta-subtitle {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-container {
+        padding: 1rem 1rem;
+    }
+
+    .navbar-logo {
+        font-size: 1.25rem;
+    }
+
+    .hero {
+        padding-top: 6rem;
+        padding-bottom: 2rem;
+    }
+
+    .hero-container {
+        padding: 0 1rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .hero-right {
+        height: 280px;
+    }
+
+    .logo-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .logo-text {
+        font-size: 1.25rem;
+    }
+
+    .logo-subtext {
+        font-size: 0.875rem;
+    }
+
+    .logo-badge {
+        font-size: 0.75rem;
+    }
+
+    .features {
+        padding: 3rem 1rem;
+    }
+
+    .features-title {
+        font-size: 1.75rem;
+    }
+
+    .features-subtitle {
+        font-size: 1rem;
+    }
+
+    .feature-card {
+        padding: 1rem;
+    }
+
+    .cta {
+        padding: 3rem 1rem;
+    }
+
+    .cta-title {
+        font-size: 1.75rem;
+    }
+
+    .cta-subtitle {
+        font-size: 0.95rem;
+    }
+}
